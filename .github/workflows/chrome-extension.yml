@@ -15,7 +15,10 @@ jobs:
       - uses: actions/setup-node@v2
 
       - name: Install
-        run: yarn install --frozen-lockfile
+        run: npm ci
+
+      - name: Build
+        run: npm run build
 
       - name: Unit Tests
-        run: yarn test
+        run: npm test

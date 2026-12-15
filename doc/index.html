@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caca Detector — Catch code slip-ups before your users do</title>
+  <meta name="description" content="Caca Detector is a Chrome extension that scans web pages for the standalone word &quot;caca&quot;, filters out URLs, base64 and hash noise, and flags real matches with a pile-of-poo alert and a bounded local log.">
+  <meta name="theme-color" content="#21140d">
+  <link rel="canonical" href="https://tangoman75.github.io/caca-detector/">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Caca Detector — Catch code slip-ups before your users do">
+  <meta property="og:description" content="Scan any page for stray &quot;caca&quot; slip-ups, filter out URLs and encoded noise, and get a pile-of-poo alert with a bounded local log.">
+  <meta property="og:url" content="https://tangoman75.github.io/caca-detector/">
+  <meta property="og:image" content="https://tangoman75.github.io/caca-detector/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Caca Detector logo and the tagline: Catch code slip-ups before your users do.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Caca Detector — Catch code slip-ups before your users do">
+  <meta name="twitter:description" content="Scan any page for stray &quot;caca&quot; slip-ups, filter out URLs and encoded noise, and get a pile-of-poo alert with a bounded local log.">
+  <meta name="twitter:image" content="https://tangoman75.github.io/caca-detector/assets/og.png">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Caca Detector, back to top">
+        <img src="assets/logo.svg" alt="" width="40" height="40">
+        <span>Caca Detector</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="#usage">Usage</a>
+        <a class="nav-github" href="https://github.com/TangoMan75/caca-detector" target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation menu">
+          <span>Menu</span>
+          <span class="summary-icon" aria-hidden="true"></span>
+        </summary>
+        <nav aria-label="Mobile">
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#install">Install</a>
+          <a href="#usage">Usage</a>
+          <a href="https://github.com/TangoMan75/caca-detector" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="eyebrow">Chrome extension · Manifest V3</p>
+        <h1 id="hero-title">Catch the <span class="hero-accent">caca</span> before your users do.</h1>
+        <p class="hero-lead">
+          Caca Detector scans every page you open for stray “caca” slip-ups, filters out
+          URLs, data URIs, base64 and hash noise, then flags real matches with a
+          pile-of-poo alert and a bounded local log.
+        </p>
+
+        <div class="actions">
+          <a class="button button-primary" href="https://chromewebstore.google.com/detail/caca-detector/bdignjhbkmhmekpkdgdhgjgegghpbcde" target="_blank" rel="noopener noreferrer">
+            Add to Chrome
+          </a>
+          <a class="button button-secondary" href="https://github.com/TangoMan75/caca-detector" target="_blank" rel="noopener noreferrer">
+            View on GitHub
+          </a>
+        </div>
+
+        <ul class="proof-points" aria-label="Key capabilities">
+          <li>Standalone word matching</li>
+          <li>URL, URI &amp; base64 filtering</li>
+          <li>Local bounded log</li>
+        </ul>
+
+        <figure class="hero-shot reveal">
+          <a class="shot-link" href="assets/screenshot-detection.png" data-lightbox data-caption="Caca Detector running on the project's GitHub page: the pile-of-poo notification with a red exclamation badge appears over the page." aria-label="Open full-size screenshot of the on-page detection alert">
+            <img src="assets/screenshot-detection.png" width="960" height="421" fetchpriority="high" alt="Chrome window showing the Caca Detector GitHub repository. A large pile-of-poo notification with a red exclamation badge overlays the lower-right corner of the page.">
+          </a>
+          <figcaption>Detected on the project’s GitHub page. Click the on-page poo notification to dismiss it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">What it catches</p>
+          <h2 id="features-title">Noisy pages, real matches.</h2>
+          <p>
+            It checks the page’s rendered HTML for a standalone “caca”, ignores
+            machine-generated strings, and keeps the proof short enough to read.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="feature-card reveal">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path><path d="M8.5 11h5"></path><path d="M11 8.5v5"></path></svg>
+            </span>
+            <h3>Standalone word match</h3>
+            <p>
+              Matches <code>\bcaca\b</code> case-insensitively, so “caca” and
+              “caca-caca-caca” count while “cacahuete” and “cacatúa” do not.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7z"></path></svg>
+            </span>
+            <h3>Noise masking</h3>
+            <p>
+              Data URIs, HTTP(S) URLs and long encoded tokens such as base64 or
+              hex hashes are blanked before matching, while line offsets stay aligned.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+            </span>
+            <h3>Instant on-page alert</h3>
+            <p>
+              A click-to-dismiss pile-of-poo notification appears on the page and the
+              toolbar icon shows a red dot. The icon resets when a new page loads.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"></path><path d="M9 8h6"></path><path d="M9 12h6"></path><path d="M9 16h4"></path></svg>
+            </span>
+            <h3>Bounded local log</h3>
+            <p>
+              One entry per URL, capped at 200 pages and 100 matches per page, with
+              snippets trimmed to 200 characters and unchanged scans skipped.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l2.5 2"></path></svg>
+            </span>
+            <h3>Retention controls</h3>
+            <p>
+              Keep logs for 7, 30 or 90 days, or choose no expiry. Expired entries are
+              pruned on startup, install, update and when retention changes.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </span>
+            <h3>Minimal permissions</h3>
+            <p>
+              Only <code>activeTab</code> and <code>storage</code> are requested. Logs
+              stay in <code>chrome.storage.local</code>, with no account or analytics.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Product views</p>
+          <h2 id="screenshots-title">See the alert and the log.</h2>
+          <p>
+            Open the popup for the current page, or jump into the Logs panel to review
+            every stored URL and manage retention.
+          </p>
+        </div>
+
+        <div class="gallery-list">
+          <article class="gallery-item reveal">
+            <div class="gallery-copy">
+              <p class="shot-label">Popup</p>
+              <h3>Current-page log at a glance</h3>
+              <p>
+                Click the extension icon to see the detected lines for the active URL.
+                Each row shows the line number and an HTML-escaped snippet, so page
+                markup renders as text instead of breaking the popup.
+              </p>
+              <ul class="shot-details">
+                <li>Shows the most recent entry matching the active tab’s URL</li>
+                <li>Opens the full Logs panel from the <strong>📜 Logs</strong> button</li>
+              </ul>
+            </div>
+            <figure class="shot-frame">
+              <a class="shot-link" href="assets/screenshot-popup.png" data-lightbox data-caption="Popup showing the current page's detected lines, with the Logs button above and the project footer below." aria-label="Open full-size popup screenshot">
+                <img src="assets/screenshot-popup.png" width="1560" height="2584" loading="lazy" alt="Caca Detector popup showing a GitHub URL and four detected line snippets with escaped HTML, followed by the Logs link and footer.">
+              </a>
+            </figure>
+          </article>
+
+          <article class="gallery-item reveal">
+            <div class="gallery-copy">
+              <p class="shot-label">Logs panel</p>
+              <h3>Every page, with retention in reach</h3>
+              <p>
+                The options page lists stored pages newest first and links each URL
+                back to its source. Pick how long to keep logs, clear them in one
+                click, or let automatic pruning handle expiry.
+              </p>
+              <ul class="shot-details">
+                <li>Retention choices: 7 days, 30 days, 90 days or no expiry</li>
+                <li>Legacy per-URL logs migrate automatically on extension update</li>
+              </ul>
+            </div>
+            <figure class="shot-frame">
+              <a class="shot-link" href="assets/screenshot-options.png" data-lightbox data-caption="Options page with the retention selector, Clear logs button, and stored detections grouped by URL." aria-label="Open full-size options page screenshot">
+                <img src="assets/screenshot-options.png" width="2200" height="2950" loading="lazy" alt="Caca Detector options page with a Keep logs for 30 days selector, a Clear logs button, and log tables for two URLs showing line numbers and escaped snippets.">
+              </a>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section install" id="install" aria-labelledby="install-title">
+      <div class="container install-grid">
+        <div class="install-copy reveal">
+          <p class="eyebrow">Quick start</p>
+          <h2 id="install-title">Install it in under a minute.</h2>
+          <p>
+            Grab it from the Chrome Web Store for everyday browsing, or build the
+            unpacked extension from source to work on it locally.
+          </p>
+          <div class="install-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/caca-detector/bdignjhbkmhmekpkdgdhgjgegghpbcde" target="_blank" rel="noopener noreferrer">
+              Open Chrome Web Store
+            </a>
+            <a class="text-link" href="#usage">See how detection works <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="install-panel reveal">
+          <div class="panel-heading">
+            <h3>Build from source</h3>
+            <span class="panel-meta">Node.js + Chrome</span>
+          </div>
+          <ol class="steps">
+            <li>Clone the repository and install dependencies.</li>
+            <li>Build the extension into <code>dist/</code>.</li>
+            <li>
+              Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>,
+              click <strong>Load unpacked</strong> and select the <code>dist</code> folder.
+            </li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span>Terminal</span>
+              <button class="copy-button" type="button" data-copy-target="install-commands">Copy commands</button>
+            </div>
+            <pre id="install-commands"><code>git clone https://github.com/TangoMan75/caca-detector.git
+cd caca-detector
+npm install
+npm run build</code></pre>
+          </div>
+          <p class="panel-note">
+            Use <code>npm run dev</code> to rebuild on change, and <code>npm test</code>
+            to run the Jest unit tests. Reload the extension from
+            <code>chrome://extensions</code> after a rebuild.
+          </p>
+          <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section usage" id="usage" aria-labelledby="usage-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">How it behaves</p>
+          <h2 id="usage-title">What happens on a page</h2>
+          <p>
+            The content script scans once per page load, reports the matches to the
+            background service worker, and the background updates the log and toolbar.
+          </p>
+        </div>
+
+        <div class="usage-grid">
+          <ol class="flow-list">
+            <li class="reveal">
+              <span class="flow-number">01</span>
+              <div>
+                <h3>Scan the rendered HTML</h3>
+                <p>
+                  Every page load scans the rendered HTML for up to 100 standalone
+                  matches, masking URI and encoded noise before matching.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="flow-number">02</span>
+              <div>
+                <h3>Flag it on page and in the toolbar</h3>
+                <p>
+                  When matches are found, the service worker stores the log entry, sets
+                  the red-dot toolbar icon and tells the page to show the poo alert.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="flow-number">03</span>
+              <div>
+                <h3>Keep a bounded history</h3>
+                <p>
+                  Revisiting a clean page removes its stale entry. The log is pruned to
+                  the retention limit and 200 most recently seen URLs.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="reference-card reveal">
+            <h3>Reference</h3>
+            <table class="reference-table">
+              <caption class="sr-only">Caca Detector defaults and limits</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Default / limit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Detection pattern</th>
+                  <td><code>\bcaca\b</code>, case-insensitive</td>
+                </tr>
+                <tr>
+                  <th scope="row">Retention</th>
+                  <td>30 days; 7, 30, 90 days or no expiry</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stored pages</th>
+                  <td>200 max, newest by last seen</td>
+                </tr>
+                <tr>
+                  <th scope="row">Matches per page</th>
+                  <td>100 max</td>
+                </tr>
+                <tr>
+                  <th scope="row">Snippet length</th>
+                  <td>200 characters max</td>
+                </tr>
+                <tr>
+                  <th scope="row">Permissions</th>
+                  <td><code>activeTab</code>, <code>storage</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Manifest</th>
+                  <td>MV3 service worker, module build</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="48" height="48">
+        <div>
+          <p class="footer-name">Caca Detector</p>
+          <p>Clean pages, fewer awkward chuckles.</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Project links">
+        <a href="https://github.com/TangoMan75/caca-detector" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/TangoMan75/caca-detector/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/TangoMan75/caca-detector/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/TangoMan75/caca-detector/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2025 Matthias Morin</p>
+      <p>Chrome extension · Manifest V3</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
