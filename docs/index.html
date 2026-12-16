@@ -89,8 +89,8 @@
         </ul>
 
         <figure class="hero-shot reveal">
-          <a class="shot-link" href="assets/screenshot-detection.png" data-lightbox data-caption="Caca Detector running on the project's GitHub page: the pile-of-poo notification with a red exclamation badge appears over the page." aria-label="Open full-size screenshot of the on-page detection alert">
-            <img src="assets/screenshot-detection.png" width="960" height="421" fetchpriority="high" alt="Chrome window showing the Caca Detector GitHub repository. A large pile-of-poo notification with a red exclamation badge overlays the lower-right corner of the page.">
+          <a class="shot-link" href="assets/screenshot_caca_detected.png" data-lightbox data-caption="Caca Detector running on the project's GitHub page: the pile-of-poo notification with a red exclamation badge appears over the page." aria-label="Open full-size screenshot of the on-page detection alert">
+            <img src="assets/screenshot_caca_detected.png" width="960" height="421" fetchpriority="high" alt="Chrome window showing the Caca Detector GitHub repository. A large pile-of-poo notification with a red exclamation badge overlays the lower-right corner of the page.">
           </a>
           <figcaption>Detected on the project’s GitHub page. Click the on-page poo notification to dismiss it.</figcaption>
         </figure>
@@ -184,8 +184,8 @@
           <p class="eyebrow">Product views</p>
           <h2 id="screenshots-title">See the alert and the log.</h2>
           <p>
-            Open the popup for the current page, or jump into the Logs panel to review
-            every stored URL and manage retention.
+            Open the popup to review detections for the current page, click visible
+            matches to jump to them, or jump into the Logs panel to manage retention.
           </p>
         </div>
 
@@ -193,20 +193,21 @@
           <article class="gallery-item reveal">
             <div class="gallery-copy">
               <p class="shot-label">Popup</p>
-              <h3>Current-page log at a glance</h3>
+              <h3>Current-page matches at a glance</h3>
               <p>
-                Click the extension icon to see the detected lines for the active URL.
-                Each row shows the line number and an HTML-escaped snippet, so page
-                markup renders as text instead of breaking the popup.
+                Click the extension icon to see detections for the current page. Visible
+                matches are clickable and scroll to their text on the page, while
+                non-visible matches such as title or metadata snippets stay muted.
               </p>
               <ul class="shot-details">
-                <li>Shows the most recent entry matching the active tab’s URL</li>
-                <li>Opens the full Logs panel from the <strong>📜 Logs</strong> button</li>
+                <li>Clickable matches scroll to and highlight the matching page text</li>
+                <li>Non-visible matches are muted and cannot be clicked</li>
+                <li>The <strong>Hide animation</strong> switch disables the on-page poo alert</li>
               </ul>
             </div>
             <figure class="shot-frame">
-              <a class="shot-link" href="assets/screenshot-popup.png" data-lightbox data-caption="Popup showing the current page's detected lines, with the Logs button above and the project footer below." aria-label="Open full-size popup screenshot">
-                <img src="assets/screenshot-popup.png" width="1560" height="2584" loading="lazy" alt="Caca Detector popup showing a GitHub URL and four detected line snippets with escaped HTML, followed by the Logs link and footer.">
+              <a class="shot-link" href="assets/screenshot_popup.png" data-lightbox data-caption="Popup showing current-page detections with clickable visible rows, muted non-visible rows, the Logs button and Hide animation toggle." aria-label="Open full-size popup screenshot">
+                <img src="assets/screenshot_popup.png" width="780" height="1213" loading="lazy" alt="Caca Detector popup showing the Logs button and Hide animation toggle, a detection table with muted title and meta rows plus clickable visible matches, and the project footer.">
               </a>
             </figure>
           </article>
@@ -226,8 +227,8 @@
               </ul>
             </div>
             <figure class="shot-frame">
-              <a class="shot-link" href="assets/screenshot-options.png" data-lightbox data-caption="Options page with the retention selector, Clear logs button, and stored detections grouped by URL." aria-label="Open full-size options page screenshot">
-                <img src="assets/screenshot-options.png" width="2200" height="2950" loading="lazy" alt="Caca Detector options page with a Keep logs for 30 days selector, a Clear logs button, and log tables for two URLs showing line numbers and escaped snippets.">
+              <a class="shot-link" href="assets/screenshot_options.png" data-lightbox data-caption="Options page with the retention selector, Clear logs button, and stored detections grouped by URL." aria-label="Open full-size options page screenshot">
+                <img src="assets/screenshot_options.png" width="2200" height="3278" loading="lazy" alt="Caca Detector options page with a Keep logs for 30 days selector, a Clear logs button, and log tables for two URLs showing line numbers and escaped snippets.">
               </a>
             </figure>
           </article>
@@ -314,7 +315,8 @@ npm run build</code></pre>
                 <h3>Flag it on page and in the toolbar</h3>
                 <p>
                   When matches are found, the service worker stores the log entry, sets
-                  the red-dot toolbar icon and tells the page to show the poo alert.
+                  the red-dot toolbar icon and tells the page to show the poo alert
+                  unless the animation is hidden from the popup.
                 </p>
               </div>
             </li>

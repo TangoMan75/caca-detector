@@ -1,18 +1,27 @@
 name: Chrome Extension CI
+
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  release:
+    types: [ published ]
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   chrome-extension:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
 
       - name: Install
         run: npm ci
@@ -22,3 +31,24 @@ jobs:
 
       - name: Unit Tests
         run: npm test
+
+      - name: Package extension
+        run: npm run package
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: caca-detector-extension
+          path: release/*.zip
+          if-no-files-found: error
+
+      - name: Upload package to GitHub Release
+        if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" release/*.zip --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" release/*.zip --generate-notes
+          fi

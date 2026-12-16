@@ -5,15 +5,17 @@
 [![Chrome Extension CI](https://github.com/TangoMan75/caca-detector/workflows/Chrome%20Extension%20CI/badge.svg)](https://github.com/TangoMan75/caca-detector/actions/workflows/chrome-extension.yml)
 ![Visitors](https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FTangoMan75%2Fcaca-detector&labelColor=%23697689&countColor=%2337d67a&style=flat)
 
-💩 Caca Detector - Catch the Code Slip-Ups Before Your Users Do
-===============================================================
+Caca Detector
+=============
 
 <img src="./public/images/pile_of_poo_notification.png" align="left" width="96" style="margin-right: 1em">
+
+**Catch the Code Slip-Ups Before Your Users Do**
 
 **Caca Detector** is a Chrome extension that displays a notification when it detects the word _"caca"_ on a web page.
 A project inspired by a good friend of mine. 😉
 
-</br>
+<br clear="left">
 
 🌐 [tangoman75.github.io/caca-detector](https://tangoman75.github.io/caca-detector/)
 
@@ -54,11 +56,11 @@ This Chrome extension scans webpages for those accidental gems and gently notifi
 1. 🌐 Browse any web page.
 2. <img src="./public/images/pile_of_poo_notification.png" alt="Caca Icon" width="18" /> If the extension detects _"caca"_ anywhere on the page or in the code, the _"pile of poo"_ icon in the toolbar will display a red spot.
 3. A _"pile of poo"_ emoji will appear on the page, click on it to make it go away.
-![Caca detected](./public/images/screenshot_caca_detected.png)
-4. You can also open the extension popup to see the log of detected _"caca"_ occurrences.
-![Popup](./public/images/screenshot_popup.png)
+![Caca detected](./docs/assets/screenshot_caca_detected.png)
+4. You can also open the extension popup to review detections for the current page, click visible matches to scroll to and highlight them, access the logs, or toggle the on-page animation.
+![Popup](./docs/assets/screenshot_popup.png)
 5. The extension will also log the occurrences in the <code>📜 Logs</code> panel, where you can choose how long logs are kept and clear all logs.
-![Log Page](./public/images/screenshot_options.png)
+![Log Page](./docs/assets/screenshot_options.png)
 
 🛠️ Developpement
 ----------------
