@@ -8,19 +8,23 @@
 💩 Caca Detector - Catch the Code Slip-Ups Before Your Users Do
 ===============================================================
 
-<img src="./images/pile_of_poo_notification.png" align="left" width="96" style="margin-right: 1em">
+<img src="./public/images/pile_of_poo_notification.png" align="left" width="96" style="margin-right: 1em">
 
 **Caca Detector** is a Chrome extension that displays a notification when it detects the word _"caca"_ on a web page.
 A project inspired by a good friend of mine. 😉
 
 </br>
 
+🌐 [tangoman75.github.io/caca-detector](https://tangoman75.github.io/caca-detector/)
+
 🚀 Features
 -----------
 
 - 💩 Scans web pages for the word _"caca"_.
+- 💩 Ignores false positives such as base64 data, data URIs, URLs, hashes, and words that merely contain _"caca"_ like _"cacahuete"_.
 - 💩 Displays a _"pile of poo"_ emoji on the page and changes the extension icon when a match is found.
 - 💩 Real-time alerts when _"caca"_ appears on any page.
+- 💩 Keeps a bounded log: 30 days by default, configurable to 7, 30, 90 days, or no expiry.
 - 💩 Great for teams that value clean, professional code.
 - 💩 Guaranteed to cause at least one awkward chuckle.
 
@@ -48,13 +52,13 @@ This Chrome extension scans webpages for those accidental gems and gently notifi
 --------
 
 1. 🌐 Browse any web page.
-2. <img src="./images/pile_of_poo_notification.png" alt="Caca Icon" width="18" /> If the extension detects _"caca"_ anywhere on the page or in the code, the _"pile of poo"_ icon in the toolbar will display a red spot.
+2. <img src="./public/images/pile_of_poo_notification.png" alt="Caca Icon" width="18" /> If the extension detects _"caca"_ anywhere on the page or in the code, the _"pile of poo"_ icon in the toolbar will display a red spot.
 3. A _"pile of poo"_ emoji will appear on the page, click on it to make it go away.
-![Caca detected](./images/screenshot_caca_detected.png)
+![Caca detected](./public/images/screenshot_caca_detected.png)
 4. You can also open the extension popup to see the log of detected _"caca"_ occurrences.
-![Popup](./images/screenshot_popup.png)
-5. The extension will also log the occurrences in the <code>📜 Logs</code> panel, where you can clear all logs.
-![Log Page](./images/screenshot_options.png)
+![Popup](./public/images/screenshot_popup.png)
+5. The extension will also log the occurrences in the <code>📜 Logs</code> panel, where you can choose how long logs are kept and clear all logs.
+![Log Page](./public/images/screenshot_options.png)
 
 🛠️ Developpement
 ----------------
@@ -65,20 +69,31 @@ This Chrome extension scans webpages for those accidental gems and gently notifi
 git clone https://github.com/TangoMan75/caca-detector.git
 ```
 
-2. Go to Chrome [Extensions](chrome://extensions) panel.
-3. Enable `Developer mode`
-4. Click `Load unpacked` button and select **Caca Detector** extension folder.
-5. You need to have [Node.js](https://nodejs.org/) installed.
-6. Then, run the following commands in the terminal to install dependencies:
+2. You need to have [Node.js](https://nodejs.org/) installed.
+3. Install dependencies and build the extension:
 
 ```bash
-yarn install
+npm install
+npm run build
 ```
 
+   Use `npm run dev` to rebuild automatically while developing.
+
+   To generate a distributable zip archive for the Chrome Web Store, run:
+
+```bash
+npm run package
+```
+
+   This builds the extension and writes `release/caca-detector-<version>.zip`.
+
+4. Go to Chrome [Extensions](chrome://extensions) panel.
+5. Enable `Developer mode`
+6. Click `Load unpacked` button and select the generated `dist` folder.
 7. Run unit tests to ensure everything is working correctly:
 
 ```bash
-yarn test
+npm test
 ```
 
 ✅ How to test ?

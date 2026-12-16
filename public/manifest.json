@@ -2,24 +2,25 @@
   "name": "Caca detector",
   "description": "Caca Detector is a Chrome extension that displays a notification when it detects the word \"caca\" on a web page.",
   "homepage_url": "https://github.com/TangoMan75/caca-detector",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "manifest_version": 3,
   "icons": {
     "128": "/images/pile_of_poo.png"
   },
   "action": {
-    "default_popup": "/src/popup.html",
+    "default_popup": "/popup/popup.html",
     "default_icon": {
       "128": "/images/pile_of_poo.png"
     }
   },
-  "options_page": "/src/options.html",
+  "options_page": "/options/options.html",
   "permissions": [
     "activeTab",
     "storage"
   ],
   "background": {
-    "service_worker": "/src/background.js"
+    "service_worker": "/service-worker.js",
+    "type": "module"
   },
   "web_accessible_resources": [
     {
@@ -30,7 +31,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["/src/content.js"]
+      "js": ["/content.js"]
     }
   ]
 }

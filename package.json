@@ -1,16 +1,20 @@
 {
   "name": "caca-detector",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Caca Detector is a Chrome extension that displays a notification when it detects the word \"caca\" on a web page.",
-  "main": "content.js",
+  "main": "dist/content.js",
   "type": "module",
   "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "package": "npm run build && node scripts/package-extension.js",
     "test": "jest"
   },
   "author": "TangoMan75",
   "license": "MIT",
   "devDependencies": {
-    "jest": "^30.0.3",
-    "jest-environment-jsdom": "^30.0.2"
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "vite": "^8.4.4"
   }
 }

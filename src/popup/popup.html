@@ -7,10 +7,16 @@
     <!-- https://picocss.com/docs -->
     <!-- https://github.com/picocss/pico/blob/main/css/pico.css -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
-    <link rel="stylesheet" href="pivot.min.css">
+    <link rel="stylesheet" href="../styles/pivot.min.css">
+    <style>
+        body {
+            width: 780px;
+            padding: 10px;
+        }
+    </style>
 </head>
 
-<body class="container">
+<body>
     <main>
         <article>
             <hgroup>
@@ -19,7 +25,7 @@
                     while adding a bit of humor to your workflow.</p>
             </hgroup>
             <div class="grid">
-                <button id="clear" data-tooltip="Clear all logs" disabled>🧽 Clear logs</button>
+                <a role="button" data-tooltip="Open logs" class="no-decoration" href="../options/options.html" target="_blank">📜 Logs</a>
             </div>
         </article>
         <div id="app"></div>
@@ -71,7 +77,7 @@
             </li>
         </ul>
     </footer>
-    <script type="module" src="options.js"></script>
+    <script type="module" src="popup.js"></script>
 </body>
 
 </html>
