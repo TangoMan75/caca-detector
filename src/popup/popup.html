@@ -13,6 +13,44 @@
             width: 780px;
             padding: 10px;
         }
+        .popup-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0;
+        }
+        .popup-actions a[role="button"] {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .animation-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .animation-toggle input[role="switch"] {
+            margin: 0;
+        }
+        #app tr.match-row {
+            cursor: pointer;
+        }
+        #app tr.match-row:not(.match-row-muted):hover,
+        #app tr.match-row:not(.match-row-muted):focus {
+            background: var(--pico-table-row-striped-background-color, rgba(0, 0, 0, 0.04));
+            outline: none;
+        }
+        #app tr.match-row-muted,
+        #app tr.match-row-muted td {
+            color: var(--pico-muted-color, #6c757d);
+            opacity: 0.65;
+            cursor: default;
+        }
     </style>
 </head>
 
@@ -24,8 +62,12 @@
                 <p>A Chrome extension that scans web pages for accidental code slip-ups before they reach production
                     while adding a bit of humor to your workflow.</p>
             </hgroup>
-            <div class="grid">
+            <div class="popup-actions">
                 <a role="button" data-tooltip="Open logs" class="no-decoration" href="../options/options.html" target="_blank">📜 Logs</a>
+                <label class="animation-toggle" for="hide-animation">
+                    <input type="checkbox" role="switch" id="hide-animation" name="hideAnimation">
+                    Hide animation
+                </label>
             </div>
         </article>
         <div id="app"></div>

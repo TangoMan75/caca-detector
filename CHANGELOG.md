@@ -6,6 +6,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.0.0](https://github.com/TangoMan75/caca-detector/releases/tag/1.0.0)
+
+- Added: Popup now lists detections for the current page and lets you click visible matches to scroll to and highlight the matching page text.
+- Added: Added a persisted **Hide animation** setting in the popup that suppresses the on-page notification and animation.
+- Added: Added match visibility detection so non-visible matches such as `<title>`, metadata attributes, and image `alt` snippets are muted and non-clickable in the popup.
+- Changed: Refreshed popup and options screenshots and updated the README and GitHub Pages documentation for popup match navigation.
+- Fixed: Toolbar and in-page notifications now appear immediately when a detection occurs, without waiting for log persistence.
+- Fixed: Per-tab toolbar icon updates are serialized so asynchronous `setIcon` calls cannot apply out of order.
+- Fixed: Match resolution now handles truncated HTML snippets, prefers the correct duplicate occurrence, and avoids highlighting arbitrary text for non-visible matches.
+
 ## [0.1.2](https://github.com/TangoMan75/caca-detector/releases/tag/0.1.2)
 - Added: `npm run package` command that builds the extension and creates a distributable ZIP archive in `release/caca-detector-<version>.zip` for the Chrome Web Store.
 - Changed: Refactored project layout with Vite build pipeline (`src/`, `public/`, `dist/`).
@@ -34,5 +44,3 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Added: Core detection logic.
 - Added: Popup and options UI.
 - Added: Unit tests.
-
-[Unreleased]: https://github.com/TangoMan75/caca-detector/compare/0.1.1...HEAD

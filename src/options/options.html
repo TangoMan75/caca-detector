@@ -8,6 +8,27 @@
     <!-- https://github.com/picocss/pico/blob/main/css/pico.css -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
     <link rel="stylesheet" href="../styles/pivot.min.css">
+    <style>
+        .options-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .options-controls label {
+            margin-bottom: 0;
+        }
+        .options-row {
+            align-items: stretch;
+            gap: var(--pico-spacing);
+            margin: 0;
+        }
+        .options-row select,
+        .options-row #clear {
+            width: 100%;
+            height: calc(var(--pico-line-height) * 1rem + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2);
+            margin: 0;
+        }
+    </style>
 </head>
 
 <body class="container">
@@ -18,16 +39,17 @@
                 <p>A Chrome extension that scans web pages for accidental code slip-ups before they reach production
                     while adding a bit of humor to your workflow.</p>
             </hgroup>
-            <div class="grid">
-                <label>Keep logs for
+            <div class="options-controls">
+                <label for="retention">Keep logs for</label>
+                <div class="grid options-row">
                     <select id="retention" name="retention">
                         <option value="7">7 days</option>
                         <option value="30" selected>30 days</option>
                         <option value="90">90 days</option>
                         <option value="0">No expiry</option>
                     </select>
-                </label>
-                <button id="clear" data-tooltip="Clear all logs" disabled>🧽 Clear logs</button>
+                    <button id="clear" data-tooltip="Clear all logs" disabled>🧽 Clear logs</button>
+                </div>
             </div>
         </article>
         <div id="app"></div>

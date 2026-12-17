@@ -15,7 +15,8 @@
     retentionDays: 30,
     maxEntries: 200,
     maxMatches: 100,
-    maxTextLength: 200
+    maxTextLength: 200,
+    hideAnimation: false
   });
 
   // lastSeenAt only needs enough precision to keep active entries from
@@ -34,7 +35,8 @@
       retentionDays: clampInteger(source.retentionDays, DEFAULT_SETTINGS.retentionDays, 0, 3650),
       maxEntries: clampInteger(source.maxEntries, DEFAULT_SETTINGS.maxEntries, 1, 1000),
       maxMatches: clampInteger(source.maxMatches, DEFAULT_SETTINGS.maxMatches, 1, 500),
-      maxTextLength: clampInteger(source.maxTextLength, DEFAULT_SETTINGS.maxTextLength, 20, 2000)
+      maxTextLength: clampInteger(source.maxTextLength, DEFAULT_SETTINGS.maxTextLength, 20, 2000),
+      hideAnimation: source.hideAnimation === true
     };
   }
 
